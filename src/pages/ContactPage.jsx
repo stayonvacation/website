@@ -37,12 +37,12 @@ export default function ContactPage() {
 
           <form onSubmit={submit} noValidate className="card space-y-5 p-6 sm:p-8">
             <div className="grid gap-5 sm:grid-cols-2">
-              <div><label className="label" htmlFor="c-name">Name</label><input id="c-name" className="input" value={f.name} onChange={set('name')} aria-invalid={!!errors.name} />{errors.name && <p className="mt-1 text-xs text-red-600">{errors.name}</p>}</div>
-              <div><label className="label" htmlFor="c-email">Email</label><input id="c-email" type="email" className="input" value={f.email} onChange={set('email')} aria-invalid={!!errors.email} />{errors.email && <p className="mt-1 text-xs text-red-600">{errors.email}</p>}</div>
-              <div><label className="label" htmlFor="c-phone">Phone (optional)</label><input id="c-phone" className="input" value={f.phone} onChange={set('phone')} /></div>
+              <div><label className="label" htmlFor="c-name">Name</label><input id="c-name" placeholder='Enter Your Name' className="input" value={f.name} onChange={set('name')} aria-invalid={!!errors.name} />{errors.name && <p className="mt-1 text-xs text-red-600">{errors.name}</p>}</div>
+              <div><label className="label" htmlFor="c-email">Email</label><input id="c-email" placeholder='Enter Your Email' type="email" className="input" value={f.email} onChange={set('email')} aria-invalid={!!errors.email} />{errors.email && <p className="mt-1 text-xs text-red-600">{errors.email}</p>}</div>
+              <div><label className="label" htmlFor="c-phone">Phone (optional)</label><input id="c-phone" placeholder='Enter Your Phone' className="input" value={f.phone} onChange={set('phone')} /></div>
               <div><label className="label" htmlFor="c-sub">Subject</label><select id="c-sub" className="input" value={f.subject} onChange={set('subject')}>{['Booking enquiry', 'List my villa', 'Support', 'Partnership'].map((s) => <option key={s}>{s}</option>)}</select></div>
             </div>
-            <div><label className="label" htmlFor="c-msg">Message</label><textarea id="c-msg" rows={5} className="input" value={f.message} onChange={set('message')} aria-invalid={!!errors.message} />{errors.message && <p className="mt-1 text-xs text-red-600">{errors.message}</p>}</div>
+            <div><label className="label" htmlFor="c-msg">Message</label><textarea id="c-msg" rows={5} className="input" placeholder='Enter Your Message' value={f.message} onChange={set('message')} aria-invalid={!!errors.message} />{errors.message && <p className="mt-1 text-xs text-red-600">{errors.message}</p>}</div>
             <button className="btn-primary"><Send className="h-4 w-4" /> Send message</button>
           </form>
         </div>
