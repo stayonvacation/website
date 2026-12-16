@@ -37,7 +37,8 @@ export function Logo({ light = false }) {
       aria-label="Stay On Vacation home"
     >
       <img
-        src="/logo.webp"
+        // src="/logo.webp"
+        src="/newLogo.png"
         alt="Stay On Vacation"
         className="h-10 w-auto object-contain"
       />
