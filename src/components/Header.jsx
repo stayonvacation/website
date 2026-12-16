@@ -17,16 +17,41 @@ export const navLinks = [
   { to: '/contact', label: 'Contact' },
 ]
 
+// export function Logo({ light = false }) {
+//   return (
+//     <Link to="/" className="flex items-center gap-2.5" aria-label="Stay On Vacation home">
+//       <span className="grid h-10 w-10 place-items-center rounded-xl bg-gold text-forest shadow-soft"><Home className="h-5 w-5" /></span>
+//       <span className={`font-serif text-lg font-bold leading-none ${light ? 'text-white' : 'text-forest'}`}>
+//         STAY ON<span className="block text-[11px] font-sans font-semibold uppercase tracking-[0.32em] text-gold">Vacation</span>
+//       </span>
+//     </Link>
+//   )
+// }
+
+
 export function Logo({ light = false }) {
   return (
-    <Link to="/" className="flex items-center gap-2.5" aria-label="Stay On Vacation home">
-      <span className="grid h-10 w-10 place-items-center rounded-xl bg-gold text-forest shadow-soft"><Home className="h-5 w-5" /></span>
+    <Link
+      to="/"
+      className="flex items-center gap-2.5"
+      aria-label="Stay On Vacation home"
+    >
+      <img
+        src="/logo.webp"
+        alt="Stay On Vacation"
+        className="h-10 w-auto object-contain"
+      />
+
       <span className={`font-serif text-lg font-bold leading-none ${light ? 'text-white' : 'text-forest'}`}>
-        STAY ON<span className="block text-[11px] font-sans font-semibold uppercase tracking-[0.32em] text-gold">Vacation</span>
+        STAY ON
+        <span className="block text-[11px] font-sans font-semibold uppercase tracking-[0.32em] text-gold">
+          Vacation
+        </span>
       </span>
     </Link>
   )
 }
+
 
 export default function Header() {
   const { pathname } = useLocation()
