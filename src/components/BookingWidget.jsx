@@ -74,16 +74,81 @@ function BookingForm({ villa, onBooked }) {
           <span className="flex items-center gap-1 text-sm font-semibold"><Star className="h-4 w-4 fill-gold text-gold" /> {villa.rating} <span className="font-normal text-charcoal-400">({villa.reviews})</span></span>
         </div>
 
+
+
+
         <div className="grid grid-cols-2 gap-3">
+          {/* Check-in */}
           <div>
-            <label className="label" htmlFor={`ci-${villa.id}`}>Check-in</label>
-            <input id={`ci-${villa.id}`} type="date" className="input" min={todayISO()} value={checkIn} onChange={(e) => { setCheckIn(e.target.value); if (checkOut && checkOut <= e.target.value) setCheckOut('') }} aria-invalid={!!errors.checkIn} />
-            {errors.checkIn && <p className="mt-1 text-xs text-red-600">{errors.checkIn}</p>}
+            <label className="label" htmlFor={`ci-${villa.id}`}>
+              Check-in
+            </label>
+
+            <input
+              id={`ci-${villa.id}`}
+              type="date"
+              className="input"
+              min={todayISO()}
+              value={checkIn}
+              onChange={(e) => {
+                const value = e.target.value;
+                setCheckIn(value);
+
+                // Clear check-in error immediately
+                setErrors((prev) => ({
+                  ...prev,
+                  checkIn: '',
+                }));
+
+                // Reset checkout if invalid
+                if (checkOut && checkOut <= value) {
+                  setCheckOut('');
+                  setErrors((prev) => ({
+                    ...prev,
+                    checkIn: '',
+                    checkOut: '',
+                  }));
+                }
+              }}
+              aria-invalid={!!errors.checkIn}
+            />
+
+            {errors.checkIn && (
+              <p className="mt-1 text-xs text-red-600">
+                {errors.checkIn}
+              </p>
+            )}
           </div>
+
+          {/* Check-out */}
           <div>
-            <label className="label" htmlFor={`co-${villa.id}`}>Check-out</label>
-            <input id={`co-${villa.id}`} type="date" className="input" min={checkIn ? addDays(checkIn, 1) : todayISO()} value={checkOut} onChange={(e) => setCheckOut(e.target.value)} aria-invalid={!!errors.checkOut} />
-            {errors.checkOut && <p className="mt-1 text-xs text-red-600">{errors.checkOut}</p>}
+            <label className="label" htmlFor={`co-${villa.id}`}>
+              Check-out
+            </label>
+
+            <input
+              id={`co-${villa.id}`}
+              type="date"
+              className="input"
+              min={checkIn ? addDays(checkIn, 1) : todayISO()}
+              value={checkOut}
+              onChange={(e) => {
+                setCheckOut(e.target.value);
+
+                // Clear checkout error immediately
+                setErrors((prev) => ({
+                  ...prev,
+                  checkOut: '',
+                }));
+              }}
+              aria-invalid={!!errors.checkOut}
+            />
+
+            {errors.checkOut && (
+              <p className="mt-1 text-xs text-red-600">
+                {errors.checkOut}
+              </p>
+            )}
           </div>
         </div>
 
