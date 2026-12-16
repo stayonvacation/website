@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-ivory text-charcoal font-sans antialiased overflow-x-hidden; }
+  h1, h2, h3, h4 { @apply font-serif text-forest; }
+  img { @apply max-w-full; }
+  ::selection { background: #D9A441; color: #174B3A; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .section { @apply py-14 sm:py-20; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-primary { @apply btn bg-forest text-white hover:bg-emerald shadow-soft hover:-translate-y-0.5; }
+  .btn-gold { @apply btn bg-gold text-forest hover:bg-gold-600 hover:text-white shadow-soft hover:-translate-y-0.5; }
+  .btn-outline { @apply btn border border-forest/30 text-forest hover:bg-forest hover:text-white; }
+  .btn-ghost { @apply btn text-forest hover:bg-beige; }
+  .card { @apply rounded-3xl bg-white shadow-soft border border-beige-200/60; }
+  .glass { @apply bg-white/15 backdrop-blur-xl border border-white/30; }
+  .glass-light { @apply bg-white/80 backdrop-blur-xl border border-white/60; }
+  .input { @apply w-full rounded-xl border border-beige-200 bg-white px-4 py-3 text-sm text-charcoal placeholder:text-charcoal-400 focus:outline-none focus:ring-2 focus:ring-emerald/40 focus:border-emerald min-h-[44px]; }
+  .label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-charcoal-500; }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.25em] text-gold-600; }
+  .heading-xl { @apply font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08]; }
+  .heading-lg { @apply font-serif text-3xl sm:text-4xl font-bold leading-tight; }
+  .badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold; }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
