@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { CalendarCheck, ChevronDown, Heart, Home, LayoutDashboard, LogOut, Menu, X } from 'lucide-react'
@@ -62,6 +63,7 @@ export default function Header() {
   const doLogout = () => { logout(); setMenu(false); toast.info('Logged out'); navigate('/') }
 
   return (
+    <>
     <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${overHero ? 'bg-transparent' : 'glass-light shadow-soft'}`}>
       <div className="container-x flex h-[72px] items-center justify-between gap-4">
         <Logo light={overHero} />
@@ -107,10 +109,12 @@ export default function Header() {
         </div>
       </div>
 
+    </header>
+      {createPortal(
       <AnimatePresence>
         {open && (
           <>
-            <motion.div className="fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-sm lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)} />
+            <motion.div className="fixed inset-0 z-[55] bg-charcoal/60 backdrop-blur-sm lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)} />
             <motion.aside
               className="fixed inset-y-0 right-0 z-[60] flex w-[86%] max-w-sm flex-col bg-ivory p-6 shadow-lift lg:hidden"
               initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }} transition={{ type: 'spring', damping: 30, stiffness: 300 }}
@@ -140,6 +144,7 @@ export default function Header() {
           </>
         )}
       </AnimatePresence>
-    </header>
+      , document.body)}
+    </>
   )
 }
