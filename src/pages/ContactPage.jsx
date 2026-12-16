@@ -29,7 +29,7 @@ export default function ContactPage() {
       <section className="section">
         <div className="container-x grid gap-10 lg:grid-cols-[1fr_1.4fr]">
           <div className="space-y-4">
-            {[[Phone, 'Call us', '+91 7263 903 555'], [Mail, 'Email', 'hello@stayonvacation.demo'], [MapPin, 'Visit', 'Demo address, Mumbai, India']].map(([Icon, t, v]) => (
+            {[[Phone, 'Call us', '+91 7263 903 555'], [Mail, 'Email', 'info@stayonvacation.com'], [MapPin, 'Visit', 'F-10 5th Floor, The Spring Appt, DGP Nagar, Tagore Nagar, Nashik, Maharashtra-422006']].map(([Icon, t, v]) => (
               <div key={t} className="card flex items-center gap-4 p-5"><span className="grid h-12 w-12 place-items-center rounded-2xl bg-forest text-gold"><Icon className="h-5 w-5" /></span><div><p className="text-xs uppercase tracking-wider text-charcoal-400">{t}</p><p className="font-semibold text-forest">{v}</p></div></div>
             ))}
             <div className="card p-5 text-sm text-charcoal-500"><p className="font-semibold text-forest">Support hours</p><p className="mt-1">Mon – Sun, 8:00 AM – 10:00 PM IST</p></div>

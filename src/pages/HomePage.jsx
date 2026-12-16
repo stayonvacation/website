@@ -21,17 +21,37 @@ function Hero() {
   const fade = useTransform(scrollY, [0, 500], [1, 0.2])
   return (
     <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-forest-900 pb-16 pt-28">
-      <motion.div style={{ y }} className="absolute inset-0 -z-20">
+
+      {/* <motion.div style={{ y }} className="absolute inset-0 -z-20">
         <Img id="1613490493576-7fde63acd811" alt="" w={1600} eager sizes="100vw" className="h-full w-full object-cover opacity-50" />
+      </motion.div> */}
+
+      {/* ///////////////////////////////////// Update code for video/////////////////////////////////////////////// */}
+
+      <motion.div style={{ y }} className="absolute inset-0 -z-20">
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster="/images/hero-poster.jpg"
+          className="h-full w-full object-cover"
+        >
+          <source src="/videos/backgroundVideo.mp4" type="video/mp4" />
+        </video>
       </motion.div>
-      <div className="absolute inset-0 -z-10 bg-gradient-to-br from-forest-900 via-forest/85 to-emerald/40" />
+
+      {/* <div className="absolute inset-0 -z-10 bg-gradient-to-br from-forest-900 via-forest/85 to-emerald/40" /> */}
+
       <div className="absolute -left-32 top-1/3 -z-10 h-96 w-96 animate-float rounded-full bg-gold/20 blur-3xl" />
       <div className="absolute -right-24 bottom-0 -z-10 h-96 w-96 animate-float rounded-full bg-emerald/30 blur-3xl [animation-delay:2s]" />
 
+      {/* ///////////////////////////UnComment Below section/////////////////////////////////// */}
       {/* 3D villa scene (right on desktop, behind content on mobile) */}
-      <motion.div style={{ opacity: fade }} className="absolute inset-0 -z-[5] opacity-60 lg:left-[45%] lg:opacity-100">
+      {/* <motion.div style={{ opacity: fade }} className="absolute inset-0 -z-[5] opacity-60 lg:left-[45%] lg:opacity-100">
         <Scene3D className="h-full w-full" />
-      </motion.div>
+      </motion.div> */}
 
       <div className="container-x relative">
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="max-w-2xl">
@@ -115,7 +135,7 @@ function Collections() {
 function Offers() {
   const toast = useToast()
   const copy = (code) => {
-    navigator.clipboard?.writeText(code).catch(() => {})
+    navigator.clipboard?.writeText(code).catch(() => { })
     toast.success(`Coupon ${code} copied`)
   }
   return (
