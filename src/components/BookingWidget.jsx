@@ -188,7 +188,7 @@ function BookingForm({ villa, onBooked }) {
         )}
 
         <button type="submit" className="btn-primary w-full">Book Now</button>
-        <p className="flex items-start gap-1.5 text-xs text-charcoal-400"><Info className="mt-0.5 h-3.5 w-3.5 shrink-0" /> Demo only. No real payment is taken and no real reservation is made.</p>
+        <p className="flex items-start gap-1.5 text-xs text-charcoal-400"><Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />No real payment is taken and no real reservation is made.</p>
       </form>
 
       <Modal
