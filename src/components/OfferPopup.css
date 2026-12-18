@@ -1,0 +1,732 @@
+
+/* =========================================
+   LUXURY OFFER POPUP
+========================================= */
+
+.luxury-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(12, 14, 17, 0.76);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+  animation: luxuryFade 0.35s ease;
+  overflow-y: auto;
+}
+
+.luxury-popup {
+  width: 100%;
+  max-width: 950px;
+  min-height: 570px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #fff;
+  border-radius: 18px;
+  position: relative;
+  box-shadow: 0 35px 100px rgba(0,0,0,.4);
+  animation: luxuryEnter .55s cubic-bezier(.2,.8,.2,1);
+}
+
+/* CLOSE */
+
+.luxury-close {
+  position: absolute;
+  top: -17px;
+  right: -17px;
+  width: 40px;
+  height: 40px;
+  border: 3px solid white;
+  border-radius: 50%;
+  background: #fff;
+  color: #222;
+  font-size: 15px;
+  cursor: pointer;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 5px 20px rgba(0,0,0,.2);
+  transition: .3s;
+}
+
+.luxury-close:hover {
+  background: #c19a65;
+  color: #fff;
+  transform: rotate(90deg);
+}
+
+/* IMAGE */
+
+.luxury-image {
+  position: relative;
+  min-height: 570px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 18px 0 0 18px;
+  color: #fff;
+  overflow: hidden;
+}
+
+.luxury-image-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(0,0,0,.18) 0%,
+      rgba(0,0,0,.15) 30%,
+      rgba(0,0,0,.83) 100%
+    );
+}
+
+.luxury-image-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  min-height: 570px;
+  box-sizing: border-box;
+  padding: 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.luxury-top-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  align-self: flex-start;
+  padding: 11px 16px;
+  border: 1px solid rgba(229,197,151,.65);
+  border-radius: 50px;
+  background: rgba(0,0,0,.3);
+  color: #efd3a9;
+  backdrop-filter: blur(10px);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+}
+
+.luxury-top-label svg {
+  font-size: 12px;
+}
+
+.luxury-main-offer {
+  margin-top: auto;
+  margin-bottom: 35px;
+}
+
+.luxury-pre-title {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #e8c99e;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.luxury-main-offer h2 {
+  font-size: 44px;
+  line-height: .95;
+  margin: 0;
+  color: #fff;
+  font-weight: 500;
+  letter-spacing: -1px;
+}
+
+.luxury-main-offer h2 span {
+  display: block;
+  font-size: clamp(100px, 12vw, 145px);
+  line-height: 1;
+  letter-spacing: -8px;
+  font-weight: 800;
+  background: linear-gradient(
+    120deg,
+    #fff1d6,
+    #d6aa70,
+    #fff2d9
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.luxury-main-offer h2 small {
+  display: block;
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: 8px;
+  margin-top: 3px;
+}
+
+.luxury-gold-line {
+  width: 65px;
+  height: 2px;
+  background: #d6aa70;
+  margin: 22px 0;
+}
+
+.luxury-main-offer h3 {
+  font-size: 25px;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+.luxury-image-description {
+  max-width: 300px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: rgba(255,255,255,.83);
+}
+
+.luxury-image-footer {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255,255,255,.28);
+}
+
+.luxury-footer-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(221,181,126,.2);
+  color: #f0d2a7;
+  display: grid;
+  place-items: center;
+}
+
+.luxury-image-footer strong,
+.luxury-image-footer small {
+  display: block;
+}
+
+.luxury-image-footer strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.luxury-image-footer small {
+  font-size: 10px;
+  color: rgba(255,255,255,.7);
+  margin-top: 5px;
+}
+
+.luxury-image-corner {
+  position: absolute;
+  top: 95px;
+  right: -33px;
+  background: #d6ad79;
+  color: #332719;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 9px 38px;
+  transform: rotate(45deg);
+  z-index: 3;
+}
+
+/* FORM PANEL */
+
+.luxury-form-panel {
+  padding: 42px 38px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(218,190,151,.12),
+      transparent 40%
+    ),
+    #fff;
+  border-radius: 0 18px 18px 0;
+  box-sizing: border-box;
+}
+
+.luxury-form-header {
+  text-align: center;
+}
+
+.luxury-gift-icon {
+  width: 53px;
+  height: 53px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 17px;
+  border-radius: 50%;
+  color: #a77d49;
+  background: linear-gradient(135deg,#f9f0e4,#eee0cb);
+  border: 1px solid #e8d5ba;
+  font-size: 20px;
+  box-shadow: 0 5px 20px rgba(174,137,91,.12);
+}
+
+.luxury-overline {
+  display: block;
+  font-size: 9px;
+  font-weight: 800;
+  color: #ae895c;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.luxury-form-header h3 {
+  color: #24211e;
+  font-size: 32px;
+  line-height: 1.15;
+  letter-spacing: -1px;
+  font-weight: 700;
+  margin: 0 0 13px;
+}
+
+.luxury-form-header h3 span {
+  display: block;
+  color: #ae895c;
+}
+
+.luxury-form-header > p {
+  max-width: 310px;
+  margin: auto;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #85817c;
+}
+
+/* BENEFITS */
+
+.luxury-benefits {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 17px;
+  margin: 22px 0;
+}
+
+.luxury-benefits div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: #655e54;
+}
+
+.luxury-benefits svg {
+  color: #b18a5c;
+  font-size: 12px;
+}
+
+/* FORM */
+
+.luxury-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.luxury-field label {
+  display: block;
+  font-size: 9px;
+  font-weight: 800;
+  color: #49443d;
+  letter-spacing: 1.1px;
+  margin-bottom: 8px;
+}
+
+.luxury-input-wrap {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  border: 1px solid #e8e3dc;
+  border-radius: 7px;
+  background: #faf9f7;
+  transition: .25s;
+  box-sizing: border-box;
+}
+
+.luxury-input-wrap:focus-within {
+  border-color: #b18a5c;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(177,138,92,.1);
+}
+
+.luxury-input-wrap svg {
+  color: #b18a5c;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.luxury-input-wrap input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 12px;
+  color: #28231e;
+  min-width: 0;
+}
+
+.luxury-input-wrap input::placeholder {
+  color: #aaa49c;
+}
+
+/* BUTTON */
+
+.luxury-submit {
+  height: 51px;
+  width: 100%;
+  margin-top: 5px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 7px;
+  background: linear-gradient(110deg,#a77c4c,#d0aa77,#a77c4c);
+  background-size: 200% auto;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  transition: .35s;
+  box-shadow: 0 7px 20px rgba(167,124,76,.22);
+}
+
+.luxury-submit:hover {
+  background-position: right center;
+  box-shadow: 0 9px 25px rgba(167,124,76,.35);
+  transform: translateY(-2px);
+}
+
+.luxury-submit svg {
+  font-size: 13px;
+  transition: .3s;
+}
+
+.luxury-submit:hover svg {
+  transform: translateX(5px);
+}
+
+/* PRIVACY */
+
+.luxury-privacy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: #99938a;
+  font-size: 10px;
+  margin-top: 2px;
+}
+
+.luxury-privacy svg {
+  color: #a88960;
+  font-size: 10px;
+}
+
+/* BOTTOM LABEL */
+
+.luxury-bottom-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+  font-size: 8px;
+  color: #aaa095;
+  letter-spacing: 1.3px;
+  font-weight: 700;
+}
+
+.luxury-bottom-note span {
+  width: 23px;
+  height: 1px;
+  background: #d8c5a9;
+}
+
+/* SUCCESS */
+
+.luxury-success {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.luxury-success-icon {
+  font-size: 55px;
+  color: #b18a5c;
+  margin-bottom: 22px;
+}
+
+.luxury-success > span {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #b18a5c;
+  font-weight: 800;
+}
+
+.luxury-success h3 {
+  font-size: 35px;
+  line-height: 1.2;
+  color: #24211e;
+}
+
+.luxury-success p {
+  font-size: 13px;
+  color: #89837b;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+/* ANIMATIONS */
+
+@keyframes luxuryFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes luxuryEnter {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 850px) {
+  .luxury-popup {
+    max-width: 700px;
+    min-height: 520px;
+  }
+
+  .luxury-image,
+  .luxury-image-content {
+    min-height: 520px;
+  }
+
+  .luxury-image-content {
+    padding: 28px;
+  }
+
+  .luxury-main-offer h2 span {
+    font-size: 100px;
+  }
+
+  .luxury-main-offer h2 {
+    font-size: 35px;
+  }
+
+  .luxury-main-offer h2 small {
+    font-size: 28px;
+  }
+
+  .luxury-main-offer h3 {
+    font-size: 21px;
+  }
+
+  .luxury-form-panel {
+    padding: 30px 24px;
+  }
+
+  .luxury-form-header h3 {
+    font-size: 27px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .luxury-overlay {
+    padding: 14px;
+  }
+
+  .luxury-popup {
+    max-width: 400px;
+    max-height: calc(100dvh - 28px);
+    min-height: auto;
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+    border-radius: 14px;
+  }
+
+  .luxury-close {
+    top: 10px;
+    right: 10px;
+    width: 34px;
+    height: 34px;
+    border: none;
+    background: white;
+    color: #24211e;
+  }
+
+  .luxury-image {
+    min-height: 240px;
+    height: 240px;
+    border-radius: 14px 14px 0 0;
+  }
+
+  .luxury-image-content {
+    min-height: 240px;
+    padding: 18px 22px;
+  }
+
+  .luxury-top-label {
+    font-size: 8px;
+    padding: 7px 11px;
+  }
+
+  .luxury-main-offer {
+    margin-bottom: 0;
+  }
+
+  .luxury-pre-title {
+    font-size: 8px;
+    margin-bottom: 7px;
+    letter-spacing: 2px;
+  }
+
+  .luxury-main-offer h2 {
+    font-size: 25px;
+  }
+
+  .luxury-main-offer h2 span {
+    display: inline;
+    font-size: 57px;
+    letter-spacing: -3px;
+    margin: 0 5px;
+  }
+
+  .luxury-main-offer h2 small {
+    display: inline;
+    font-size: 21px;
+    letter-spacing: 3px;
+  }
+
+  .luxury-gold-line {
+    margin: 10px 0;
+    width: 40px;
+  }
+
+  .luxury-main-offer h3 {
+    font-size: 17px;
+    margin-bottom: 4px;
+  }
+
+  .luxury-image-description {
+    font-size: 10px;
+    margin: 0;
+  }
+
+  .luxury-image-footer,
+  .luxury-image-corner {
+    display: none;
+  }
+
+  .luxury-form-panel {
+    padding: 23px 24px 20px;
+    border-radius: 0 0 14px 14px;
+  }
+
+  .luxury-gift-icon {
+    width: 39px;
+    height: 39px;
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+
+  .luxury-overline {
+    font-size: 8px;
+    margin-bottom: 7px;
+  }
+
+  .luxury-form-header h3 {
+    font-size: 25px;
+    margin-bottom: 8px;
+  }
+
+  .luxury-form-header > p {
+    font-size: 11px;
+  }
+
+  .luxury-benefits {
+    margin: 13px 0;
+    gap: 12px;
+  }
+
+  .luxury-benefits div {
+    font-size: 9px;
+  }
+
+  .luxury-form {
+    gap: 11px;
+  }
+
+  .luxury-input-wrap {
+    height: 43px;
+  }
+
+  .luxury-submit {
+    height: 46px;
+  }
+
+  .luxury-bottom-note {
+    margin-top: 15px;
+    font-size: 7px;
+  }
+}
+
+/* EXTRA SMALL MOBILE */
+
+@media (max-width: 360px) {
+  .luxury-overlay {
+    padding: 9px;
+  }
+
+  .luxury-popup {
+    max-height: calc(100dvh - 18px);
+  }
+
+  .luxury-image {
+    min-height: 210px;
+    height: 210px;
+  }
+
+  .luxury-image-content {
+    min-height: 210px;
+    padding: 16px;
+  }
+
+  .luxury-form-panel {
+    padding: 18px 17px;
+  }
+
+  .luxury-form-header h3 {
+    font-size: 22px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .luxury-overlay,
+  .luxury-popup {
+    animation: none;
+  }
+
+  .luxury-close,
+  .luxury-submit {
+    transition: none;
+  }
+}
